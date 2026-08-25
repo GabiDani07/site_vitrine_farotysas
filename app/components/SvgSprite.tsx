@@ -1,0 +1,30 @@
+export default function SvgSprite() {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+      <defs>
+        <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></symbol>
+        <symbol id="ic-chev-l" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></symbol>
+        <symbol id="ic-chev-r" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></symbol>
+        <symbol id="ic-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></symbol>
+        <symbol id="ic-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h13a1 1 0 011 1v3M3 7v11a2 2 0 002 2h14a2 2 0 002-2v-8a1 1 0 00-1-1H16a2 2 0 100 4h4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></symbol>
+        <symbol id="ic-ticket" viewBox="0 0 24 24"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4V8z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/><path d="M10 6v12" stroke="currentColor" strokeWidth="1.8" strokeDasharray="2 3" strokeLinecap="round"/></symbol>
+        <symbol id="ic-shop" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9h16M4 9v9a1 1 0 001 1h14a1 1 0 001-1V9M9 13a2 2 0 004 0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></symbol>
+        <symbol id="ic-app" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M10 18h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></symbol>
+        <symbol id="ic-users2" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M2 20c0-3.3 3-5 7-5s7 1.7 7 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><circle cx="17" cy="7" r="2.4" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M16 15.2c2.7.3 4.7 1.8 5 3.8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></symbol>
+        <symbol id="ic-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M2.5 20c0-3.5 3-5.4 6.5-5.4S15.5 16.5 15.5 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="M16.2 8.6a2.7 2.7 0 110-5.4M17 14.8c2.7.3 4.5 1.8 4.8 3.9" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></symbol>
+        <symbol id="ic-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M9 15V9a2 2 0 012-2h1a2 2 0 010 4H9m4 0h1a2 2 0 010 4h-1a2 2 0 01-2-2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></symbol>
+        <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/></symbol>
+        <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M3 12h18M12 3c2.8 2.5 4.2 5.7 4.2 9s-1.4 6.5-4.2 9c-2.8-2.5-4.2-5.7-4.2-9S9.2 5.5 12 3z" fill="none" stroke="currentColor" strokeWidth="1.8"/></symbol>
+        <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 22s7-7.4 7-12.4A7 7 0 105 9.6C5 14.6 12 22 12 22z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><circle cx="12" cy="9.6" r="2.4" fill="none" stroke="currentColor" strokeWidth="1.8"/></symbol>
+        <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M5 4h3l1.6 4.2-2 1.6a12 12 0 006.6 6.6l1.6-2L20 16v3a1.6 1.6 0 01-1.7 1.6C10.7 20 4 13.3 3.4 5.7A1.6 1.6 0 015 4z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></symbol>
+        <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></symbol>
+        <symbol id="ic-fb" viewBox="0 0 24 24"><path d="M14 21v-7h2.4l.4-3H14V9c0-.9.3-1.5 1.7-1.5H17V4.8C16.7 4.7 15.7 4.6 14.6 4.6 12.2 4.6 10.6 6 10.6 8.7V11H8v3h2.6v7h3.4z" fill="currentColor"/></symbol>
+        <symbol id="ic-in" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6"/><path d="M8 10.5V16M8 8v.01M12 16v-3.4c0-1.5 1-2.1 2-2.1s2 .6 2 2.1V16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></symbol>
+        <symbol id="ic-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" strokeWidth="1.6"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.6"/><circle cx="16.6" cy="7.4" r="0.9" fill="currentColor"/></symbol>
+        <symbol id="ic-tiktok" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9a6.33 6.33 0 00-.79-.05A6.34 6.34 0 003.15 15.3a6.34 6.34 0 0010.86 4.46V13.2a8.16 8.16 0 004.77 1.52V11.3a4.85 4.85 0 01-.81-.07 4.8 4.8 0 01-.38-4.54z" fill="currentColor"/></symbol>
+        <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></symbol>
+        <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></symbol>
+      </defs>
+    </svg>
+  );
+}

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Documentation Technique — Site Vitrine Faroty (Next.js)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+  @page { size: A4; margin: 20mm 18mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; font-size: 10.5pt; line-height: 1.6; color: #1a1a2e; background: #fff; padding: 40px; max-width: 210mm; margin: 0 auto; }
+  
+  h1 { font-family: 'Space Grotesk', sans-serif; font-size: 22pt; color: #1A0A3E; margin-bottom: 6px; border-bottom: 3px solid #7C3AED; padding-bottom: 10px; }
+  h2 { font-family: 'Space Grotesk', sans-serif; font-size: 15pt; color: #7C3AED; margin-top: 28px; margin-bottom: 10px; border-left: 4px solid #7C3AED; padding-left: 12px; }
+  h3 { font-family: 'Space Grotesk', sans-serif; font-size: 12pt; color: #1A0A3E; margin-top: 18px; margin-bottom: 6px; }
+  h4 { font-family: 'Space Grotesk', sans-serif; font-size: 10.5pt; color: #5A6B8C; margin-top: 12px; margin-bottom: 4px; }
+
+  .subtitle { font-size: 11pt; color: #5A6B8C; margin-bottom: 20px; }
+  .meta { font-size: 9pt; color: #888; margin-bottom: 24px; }
+
+  p { margin-bottom: 8px; }
+  
+  pre { background: #f8f5ff; border: 1px solid #e5e0f0; border-radius: 8px; padding: 12px 14px; font-family: 'JetBrains Mono', monospace; font-size: 8.5pt; line-height: 1.5; overflow-x: auto; margin: 8px 0 12px 0; page-break-inside: avoid; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 9pt; background: #f0ecf7; padding: 1px 5px; border-radius: 3px; color: #7C3AED; }
+  
+  .tag { display: inline-block; font-size: 8pt; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-right: 4px; }
+  .tag-client { background: #dbeafe; color: #1e40af; }
+  .tag-server { background: #dcfce7; color: #166534; }
+  .tag-hook { background: #fef3c7; color: #92400e; }
+  .tag-css { background: #fce7f3; color: #9d174d; }
+  .tag-config { background: #e5e7eb; color: #374151; }
+  .tag-page { background: #ede9fe; color: #5b21b6; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 9.5pt; page-break-inside: avoid; }
+  th { background: #1A0A3E; color: #fff; padding: 8px 10px; text-align: left; font-weight: 600; }
+  td { padding: 7px 10px; border-bottom: 1px solid #e5e0f0; }
+  tr:nth-child(even) { background: #fafafe; }
+
+  .toc { background: #f8f5ff; border: 1px solid #e5e0f0; border-radius: 10px; padding: 18px 24px; margin: 16px 0 24px 0; }
+  .toc a { color: #7C3AED; text-decoration: none; font-size: 9.5pt; }
+  .toc a:hover { text-decoration: underline; }
+  .toc ul { list-style: none; padding-left: 0; }
+  .toc li { padding: 2px 0; }
+  .toc li::before { content: "▸ "; color: #7C3AED; }
+
+  .note { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 9.5pt; }
+  .important { background: #fef2f2; border-left: 4px solid #ef4444; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 9.5pt; }
+  .success { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 9.5pt; }
+
+  .page-break { page-break-before: always; }
+  
+  .tree { font-family: 'JetBrains Mono', monospace; font-size: 9pt; line-height: 1.7; background: #f8f5ff; border: 1px solid #e5e0f0; border-radius: 8px; padding: 14px 18px; margin: 10px 0 16px 0; }
+  .tree .folder { color: #7C3AED; font-weight: 600; }
+  .tree .file { color: #374151; }
+  .tree .desc { color: #888; font-style: italic; }
+
+  .two-col { display: flex; gap: 20px; }
+  .two-col > div { flex: 1; }
+  
+  .section-num { color: #7C3AED; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 : COUVERTURE -->
+<h1>Documentation Technique</h1>
+<p style="font-size: 13pt; color: #1A0A3E; font-weight: 600; margin-top: 4px;">Site Vitrine Faroty — Next.js 16 / React 19</p>
+<p class="subtitle">Architecture, composants, hooks, styles et configuration du projet</p>
+<p class="meta">Généré le 24 juillet 2026 — Projet : <code>site-vitrine</code></p>
+
+<div class="toc">
+  <h3 style="margin-top:0; margin-bottom:8px; font-size:11pt;">Table des matières</h3>
+  <ul>
+    <li><a href="#s1">1. Vue d'ensemble du projet</a></li>
+    <li><a href="#s2">2. Arborescence des fichiers</a></li>
+    <li><a href="#s3">3. Configuration technique</a></li>
+    <li><a href="#s4">4. Layout racine — <code>layout.tsx</code></a></li>
+    <li><a href="#s5">5. Composants réutilisables</a></li>
+    <li><a href="#s6">6. Hooks personnalisés</a></li>
+    <li><a href="#s7">7. Pages du site</a></li>
+    <li><a href="#s8">8. Système de traduction</a></li>
+    <li><a href="#s9">9. Feuille de styles globale</a></li>
+    <li><a href="#s10">10. Architecture CSS</a></li>
+    <li><a href="#s11">11. Flux de données et interactions</a></li>
+    <li><a href="#s12">12. Résumé technique</a></li>
+  </ul>
+</div>
+
+<!-- ===== SECTION 1 ===== -->
+<h2 id="s1"><span class="section-num">1.</span> Vue d'ensemble du projet</h2>
+
+<p><strong>Site-vitrine</strong> est le site vitrine de <strong>Faroty</strong>, une fintech camerounaise spécialisée dans la solidarité numérique (crowdfunding, tontines digitales, billetterie, e-commerce). Le site est un <strong>Single Page Application (SPA) multi-pages</strong> construit avec :</p>
+
+<table>
+  <tr><th>Technologie</th><th>Version</th><th>Rôle</th></tr>
+  <tr><td>Next.js</td><td>16.2.11</td><td>Framework React — App Router, rendu statique</td></tr>
+  <tr><td>React</td><td>19.2.4</td><td>Bibliothèque UI</td></tr>
+  <tr><td>TypeScript</td><td>5.x</td><td>Typage statique</td></tr>
+  <tr><td>CSS vanilla</td><td>—</td><td>822 lignes de CSS custom (sans Tailwind)</td></tr>
+  <tr><td>Google Fonts</td><td>—</td><td>Space Grotesk, Inter, JetBrains Mono</td></tr>
+</table>
+
+<div class="note"><strong>Note :</strong> Le projet utilise le <em>build webpack</em> (pas Turbopack) car l'environnement Windows x64 ne supporte pas le WASM de Turbopack.</div>
+
+<!-- ===== SECTION 2 ===== -->
+<h2 id="s2"><span class="section-num">2.</span> Arborescence des fichiers</h2>
+
+<div class="tree">
+<span class="folder">site-vitrine/</span>
+├── <span class="file">package.json</span>                  <span class="desc">— Dépendances et scripts</span>
+├── <span class="file">tsconfig.json</span>                 <span class="desc">— Configuration TypeScript + alias @/*</span>
+├── <span class="file">next.config.ts</span>                <span class="desc">— Config Next.js (images non optimisées)</span>
+├── <span class="file">postcss.config.mjs</span>            <span class="desc">— PostCSS (plugins vides)</span>
+├── <span class="folder">public/</span>                       <span class="desc">— Images, favicon, logos</span>
+│   ├── faroty.png, crowdfunding.png, mycollect.webp...
+│   ├── PDG.jpg, Commercial.jpg, financier.jpg...
+│   └── farotyfond1.jfif... (fonds de slideshow)
+└── <span class="folder">app/</span>
+    ├── <span class="file">layout.tsx</span>              <span class="desc">— Layout racine (serveur)</span>
+    ├── <span class="file">page.tsx</span>                <span class="desc">— Page d'accueil</span>
+    ├── <span class="file">globals.css</span>             <span class="desc">— CSS complet (822 lignes)</span>
+    ├── <span class="folder">lib/</span>
+    │   └── <span class="file">translations.ts</span>    <span class="desc">— Dictionnaire FR/EN (224 lignes)</span>
+    ├── <span class="folder">hooks/</span>
+    │   ├── <span class="file">useScrollReveal.ts</span> <span class="desc">— Animations au scroll</span>
+    │   ├── <span class="file">useTranslations.ts</span> <span class="desc">— Hook multilingue</span>
+    │   └── <span class="file">useSlider.ts</span>       <span class="desc">— Carrousel solutions</span>
+    ├── <span class="folder">components/</span>
+    │   ├── <span class="file">Header.tsx</span>         <span class="desc">— Navigation + thème + langue</span>
+    │   ├── <span class="file">Footer.tsx</span>         <span class="desc">— Pied de page</span>
+    │   ├── <span class="file">Loader.tsx</span>         <span class="desc">— Écran de chargement</span>
+    │   ├── <span class="file">BackToTop.tsx</span>      <span class="desc">— Bouton retour en haut</span>
+    │   └── <span class="file">SvgSprite.tsx</span>      <span class="desc">— Bibliothèque d'icônes SVG</span>
+    └── <span class="folder">[pages]/</span>
+        ├── <span class="file">histoire/page.tsx</span>     <span class="desc">— Timeline histoire</span>
+        ├── <span class="file">solutions/page.tsx</span>    <span class="desc">— Slider des produits</span>
+        ├── <span class="file">ecosysteme/page.tsx</span>   <span class="desc">— Diagramme écosystème</span>
+        ├── <span class="file">impact/page.tsx</span>       <span class="desc">— Statistiques d'impact</span>
+        ├── <span class="file">equipe/page.tsx</span>       <span class="desc">— Cartes équipe fondatrice</span>
+        ├── <span class="file">organigramme/page.tsx</span> <span class="desc">— Arbre organisationnel</span>
+        └── <span class="file">contact/page.tsx</span>      <span class="desc">— Formulaire de contact</span>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ===== SECTION 3 ===== -->
+<h2 id="s3"><span class="section-num">3.</span> Configuration technique</h2>
+
+<h3>3.1. <code>package.json</code></h3>
+<p>Dépendances principales :</p>
+<pre>{
+  "dependencies": {
+    "next": "16.2.11",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.11"
+  }
+}</pre>
+<p>Scripts disponibles :</p>
+<pre>"dev": "next dev"          → Serveur de développement
+"build": "next build"      → Build de production
+"start": "next start"      → Serveur de production
+"lint": "eslint"           → Vérification du code</pre>
+
+<h3>3.2. <code>next.config.ts</code></h3>
+<pre>const nextConfig: NextConfig = {
+  images: { unoptimized: true },  // Pas d'optimisation d'images Next.js
+};
+export default nextConfig;</pre>
+<p><strong>Explication :</strong> Les images dans <code>/public</code> sont servies telles quelles sans traitement Serveur d'Images de Next.js.</p>
+
+<h3>3.3. <code>tsconfig.json</code> — Alias de chemins</h3>
+<pre>"paths": {
+  "@/*": ["./*"],        // @/app → ./app, @/public → ./public
+  "@app/*": ["./app/*"]  // Alternative plus spécifique
+}</pre>
+<p><strong>Explication :</strong> Permet d'importer les fichiers sans chemin relatif. Par exemple : <code>import { TRANSLATIONS } from '@/app/lib/translations'</code>.</p>
+
+<!-- ===== SECTION 4 ===== -->
+<h2 id="s4"><span class="section-num">4.</span> Layout racine — <code>layout.tsx</code></h2>
+
+<p><span class="tag tag-server">Serveur</span> — Le layout est un <strong>composant serveur</strong> (pas de <code>"use client"</code>). C'est le point d'entrée HTML de toutes les pages.</p>
+
+<pre>import type { Metadata } from "next";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import "./globals.css";          // CSS global importé ici
+import SvgSprite from "./components/SvgSprite";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import BackToTop from "./components/BackToTop";
+import Loader from "./components/Loader";</pre>
+
+<h3>Lignes clés expliquées :</h3>
+<table>
+  <tr><th>Ligne</th><th>Explication</th></tr>
+  <tr><td><code>Space_Grotesk({...})</code></td><td>Charge la police Google Fonts et crée une variable CSS <code>--font-heading</code></td></tr>
+  <tr><td><code>import "./globals.css"</code></td><td>Importe les 822 lignes de CSS (variables, layout, composants, responsive, thème dark)</td></tr>
+  <tr><td><code>&lt;SvgSprite /&gt;</code></td><td>Injecte un bloc <code>&lt;svg&gt;</code> invisible contenant toutes les icônes (icônes référencées via <code>&lt;use href="#ic-xxx" /&gt;</code>)</td></tr>
+  <tr><td><code>&lt;Loader /&gt;</code></td><td>Écran de chargement animé, visible 450ms puis masqué</td></tr>
+  <tr><td><code>&lt;Header /&gt;</code></td><td>Barre de navigation (composant client avec useState/useEffect)</td></tr>
+  <tr><td><code>&lt;main&gt;{children}&lt;/main&gt;</code></td><td>Conteneur du contenu de chaque page</td></tr>
+  <tr><td><code>&lt;noscript&gt;</code></td><td>Fallback si JS est désactivé : rend tous les .reveal visibles</td></tr>
+</table>
+
+<p><strong>Métadonnées :</strong></p>
+<pre>export const metadata: Metadata = {
+  title: "Faroty — Construire l'avenir de la solidarité numérique en Afrique",
+  description: "Depuis 2018, Faroty construit un écosystème financier...",
+};</pre>
+<p>Ce titre et description apparaissent dans l'onglet du navigateur et les résultats de recherche.</p>
+
+<div class="page-break"></div>
+
+<!-- ===== SECTION 5 ===== -->
+<h2 id="s5"><span class="section-num">5.</span> Composants réutilisables</h2>
+
+<h3>5.1. <code>Header.tsx</code> — <span class="tag tag-client">Client</span> <span class="tag tag-page">110 lignes</span></h3>
+<p>Barre de navigation fixe en haut de page avec navigation, toggle thème, toggle langue, et menu burger mobile.</p>
+
+<pre>"use client";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState, useEffect, useCallback } from 'react';
+import { TRANSLATIONS } from '@/app/lib/translations';</pre>
+
+<table>
+  <tr><th>Élément</th><th>Fonction</th></tr>
+  <tr><td><code>NAV_ITEMS</code></td><td>Tableau des 7 liens de navigation avec clés de traduction</td></tr>
+  <tr><td><code>usePathname()</code></td><td>Hook Next.js retournant l'URL courante (pour le style "actif")</td></tr>
+  <tr><td><code>useState(scrolled)</code></td><td>Détecte le scroll pour ajouter l'ombre au header</td></tr>
+  <tr><td><code>useState(menuOpen)</code></td><td>Contrôle l'ouverture/fermeture du menu burger mobile</td></tr>
+  <tr><td><code>useState(theme)</code></td><td>Stocke le thème courant (light/dark), persisté dans localStorage</td></tr>
+  <tr><td><code>useState(lang)</code></td><td>Stocke la langue courante (fr/en), persistée dans localStorage</td></tr>
+  <tr><td><code>toggleTheme()</code></td><td>Inverse le thème et met à jour <code>data-theme</code> sur <code>&lt;html&gt;</code></td></tr>
+  <tr><td><code>toggleLang()</code></td><td>Inverse la langue, dispatch un <code>CustomEvent</code> pour synchroniser les autres composants</td></tr>
+  <tr><td><code>isActive(href)</code></td><td>Vérifie si le lien courant est actif (classe CSS <code>.active</code>)</td></tr>
+</table>
+
+<div class="note"><strong>Pattern important :</strong> Le <code>useEffect([], [])</code> avec un <code>localStorage.getItem</code> au montage permet d'éviter les erreurs d'hydratation (le serveur ne connaît pas le localStorage).</div>
+
+<h3>5.2. <code>Footer.tsx</code> — <span class="tag tag-client">Client</span> <span class="tag tag-page">66 lignes</span></h3>
+<p>Pied de page avec 4 colonnes : branding + réseaux sociaux, navigation, entreprise, contact.</p>
+
+<pre>export default function Footer() {
+  const { t } = useTranslations();  // Hook multilingue partagé
+  // ... rendu JSX avec Link (Next.js), icônes SVG, etc.
+}</pre>
+
+<p><strong>Points clés :</strong></p>
+<ul style="margin-left:16px; margin-bottom:12px;">
+  <li>Utilise le hook <code>useTranslations()</code> pour le texte bilingue</li>
+  <li>Les liens sociaux ouvrent dans un nouvel onglet (<code>target="_blank" rel="noopener noreferrer"</code>)</li>
+  <li>L'année du copyright est dynamique : <code>new Date().getFullYear()</code></li>
+</ul>
+
+<h3>5.3. <code>Loader.tsx</code> — <span class="tag tag-client">Client</span> <span class="tag tag-page">19 lignes</span></h3>
+<pre>export default function Loader() {
+  const [hide, setHide] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setHide(true), 450);
+    const fallback = setTimeout(() => setHide(true), 2500);
+    return () => { clearTimeout(timer); clearTimeout(fallback); };
+  }, []);
+  return &lt;div id="loader" className={hide ? 'hide' : ''}&gt;...&lt;/div&gt;;
+}</pre>
+<p><strong>Explication :</strong> Le loader est un écran plein écran (z-index: 9999, background navy) avec une animation de anneaux tournants et le mot "FAROTY". Il se masque après 450ms (ou 2500ms en fallback). La classe <code>.hide</code> applique <code>opacity:0; visibility:hidden</code> avec une transition de 0.6s.</p>
+
+<h3>5.4. <code>BackToTop.tsx</code> — <span class="tag tag-client">Client</span> <span class="tag tag-page">20 lignes</span></h3>
+<pre>export default function BackToTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY &gt; 600);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  return &lt;button id="backTop" className={show ? 'show' : ''} onClick={scrollToTop}&gt;...&lt;/button&gt;;
+}</pre>
+<p><strong>Explication :</strong> Le bouton apparaît uniquement après 600px de scroll. La classe <code>.show</code> anime son apparition (opacity 0→1). Le clic déclenche un scroll fluide vers le haut.</p>
+
+<h3>5.5. <code>SvgSprite.tsx</code> — <span class="tag tag-server">Serveur</span> <span class="tag tag-page">30 lignes</span></h3>
+<p>Composant pur (pas de hooks) qui rend un bloc <code>&lt;svg&gt;</code> invisible contenant les <code>&lt;symbol&gt;</code> de toutes les icônes du site.</p>
+
+<p><strong>Icônes disponibles :</strong> ic-arrow, ic-chev-l, ic-chev-r, ic-up, ic-wallet, ic-ticket, ic-shop, ic-app, ic-users, ic-coin, ic-folder, ic-globe, ic-pin, ic-phone, ic-mail, ic-fb, ic-in, ic-ig, ic-tiktok, ic-menu, ic-close.</p>
+
+<p>Utilisation dans les composants : <code>&lt;svg&gt;&lt;use href="#ic-fb" /&gt;&lt;/svg&gt;</code></p>
+
+<div class="page-break"></div>
+
+<!-- ===== SECTION 6 ===== -->
+<h2 id="s6"><span class="section-num">6.</span> Hooks personnalisés</h2>
+
+<h3>6.1. <code>useScrollReveal.ts</code> — <span class="tag tag-hook">Hook</span> <span class="tag tag-page">144 lignes</span></h3>
+<p>C'est le <strong>hook le plus complexe</strong> du projet. Il gère toutes les animations d'apparition au scroll.</p>
+
+<h4>Architecture :</h4>
+<pre>export function useScrollReveal() {
+  const initialized = useRef(false);  // Évite l'exécution multiple (React StrictMode)
+  useEffect(() => {
+    if (initialized.current) return;
+    initialized.current = true;
+    // ... setup de tous les observers
+    return () => { obs.disconnect(); counterObs.disconnect(); ... };
+  }, []);
+}</pre>
+
+<h4>Sous-systèmes :</h4>
+<table>
+  <tr><th>#</th><th>Système</th><th>Description</th></tr>
+  <tr><td>1</td><td><strong>Reveal Observer</strong></td><td>IntersectionObserver (threshold 0.15) qui ajoute <code>.visible</code> aux éléments <code>.reveal</code>, <code>.t-item</code>, <code>.staff-item</code>. Se déconnecte après la première intersection.</td></tr>
+  <tr><td>2</td><td><strong>Team Cards</strong></td><td>Animation séquentielle des cartes d'équipe (400ms de décalage par carte) quand la grille devient visible.</td></tr>
+  <tr><td>3</td><td><strong>Counters</strong></td><td>Anime les compteurs numériques (<code>data-count</code>) avec un easing cubic. Durée : 1.8s.</td></tr>
+  <tr><td>4</td><td><strong>Ripple Effect</strong></td><td>Ajoute un effet d'onde (<code>.ripple</code>) au clic sur tous les boutons <code>.btn</code>.</td></tr>
+  <tr><td>5</td><td><strong>Skill Rings</strong></td><td>Anime les cercles de compétences SVG (<code>--ring-offset</code>) avec un décalage de 150ms par anneau.</td></tr>
+  <tr><td>6</td><td><strong>Ring Cycle</strong></td><td>Fait défiler les numéros de cycle (01/06 → 06/06) toutes les 12 secondes. Interval nettoyé au démontage.</td></tr>
+  <tr><td>7</td><td><strong>Eco Tooltips</strong></td><td>Affiche le <code>data-label</code> d'un nœud écosystème dans le tooltip au survol.</td></tr>
+</table>
+
+<div class="important"><strong>Important :</strong> Si <code>useScrollReveal</code> échoue (erreur JS), le <code>try/catch</code> rend automatiquement tous les <code>.reveal</code> visibles pour éviter la page blanche.</div>
+
+<h3>6.2. <code>useTranslations.ts</code> — <span class="tag tag-hook">Hook</span> <span class="tag tag-page">38 lignes</span></h3>
+<pre>export function useTranslations() {
+  const [lang, setLang] = useState('fr');
+  useEffect(() => {
+    const saved = localStorage.getItem('faroty-lang') || 'fr';
+    setLang(saved);
+    document.documentElement.lang = saved === 'fr' ? 'fr' : 'en';
+  }, []);
+  useEffect(() => {
+    const onCustom = (e: Event) => setLang((e as CustomEvent).detail);
+    window.addEventListener('faroty-lang-change', onCustom);
+    return () => window.removeEventListener('faroty-lang-change', onCustom);
+  }, []);
+  const t = useCallback((key: string) => {
+    return TRANSLATIONS[lang]?.[key] || TRANSLATIONS['fr']?.[key] || key;
+  }, [lang]);
+  return { lang, t };
+}</pre>
+<p><strong>Explication :</strong></p>
+<ul style="margin-left:16px; margin-bottom:12px;">
+  <li>L'état initial est <code>'fr'</code> (cohérent côté serveur pour éviter l'erreur d'hydratation)</li>
+  <li>Au montage client, lit <code>localStorage</code> et met à jour</li>
+  <li>Écoute le <code>CustomEvent</code> <code>'faroty-lang-change'</code> dispatché par le Header</li>
+  <li>La fonction <code>t(key)</code> retourne la traduction ou la clé elle-même en fallback</li>
+</ul>
+
+<h3>6.3. <code>useSlider.ts</code> — <span class="tag tag-hook">Hook</span> <span class="tag tag-page">58 lignes</span></h3>
+<p>Gère le carrousel de la page Solutions.</p>
+
+<table>
+  <tr><th>Fonctionnalité</th><th>Détail</th></tr>
+  <tr><td>Sélection des éléments</td><td>Query par ID : <code>#sliderTrack</code>, <code>#sliderDots</code>, <code>#prevBtn</code>, <code>#nextBtn</code>, <code>#solSlider</code></td></tr>
+  <tr><td>Guard clause</td><td><code>if (!track || !dotsWrap || ...) return;</code> — ne plante pas si un élément manque</td></tr>
+  <tr><td>Dots dynamiques</td><td>Crée les points de navigation avec <code>document.createElement</code></td></tr>
+  <tr><td>Autoplay</td><td>Défilement automatique toutes les 5 secondes, pause au survol</td></tr>
+  <tr><td>Nettoyage</td><td><code>clearInterval(autoplay)</code> dans la fonction de retour du useEffect</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ===== SECTION 7 ===== -->
+<h2 id="s7"><span class="section-num">7.</span> Pages du site</h2>
+
+<p>Chaque page est un <strong>composant client</strong> (<code>"use client"</code>) qui combine :</p>
+<ul style="margin-left:16px; margin-bottom:12px;">
+  <li><code>useScrollReveal()</code> pour les animations</li>
+  <li><code>useTranslations()</code> pour le multilingue</li>
+  <li>Du JSX avec <code>dangerouslySetInnerHTML</code> pour le HTML riche dans les traductions</li>
+</ul>
+
+<table>
+  <tr><th>Page</th><th>Route</th><th>Description</th><th>Hooks spéciaux</th></tr>
+  <tr><td><strong>Accueil</strong></td><td><code>/</code></td><td>Hero avec slideshow, anneau tontine, barre de stats</td><td>—</td></tr>
+  <tr><td><strong>Notre Histoire</strong></td><td><code>/histoire</code></td><td>Timeline en 4 sections (2013-2022), 9 items chronologiques</td><td>—</td></tr>
+  <tr><td><strong>Solutions</strong></td><td><code>/solutions</code></td><td>Carrousel de 6 cartes produits (Crowdfundly, My Collect, ePass...)</td><td><code>useSlider()</code></td></tr>
+  <tr><td><strong>Écosystème</strong></td><td><code>/ecosysteme</code></td><td>Diagramme radial SVG avec 6 nœuds et tooltip</td><td>—</td></tr>
+  <tr><td><strong>Impact</strong></td><td><code>/impact</code></td><td>4 cartes de statistiques avec compteurs animés + slideshow fond</td><td>—</td></tr>
+  <tr><td><strong>Équipe</strong></td><td><code>/equipe</code></td><td>3 cartes fondat avec photo, rôles, barres de compétences SVG</td><td>—</td></tr>
+  <tr><td><strong>Organigramme</strong></td><td><code>/organigramme</code></td><td>Arbre en 3 niveaux : PDG → Cofondateurs → Managers</td><td>—</td></tr>
+  <tr><td><strong>Contact</strong></td><td><code>/contact</code></td><td>Formulaire 4 champs + infos contact + réseaux sociaux</td><td><code>useState</code> (submitted)</td></tr>
+</table>
+
+<h3>7.1. Exemple : Page Accueil (<code>page.tsx</code>)</h3>
+<pre>export default function Home() {
+  useScrollReveal();                          // Active les animations
+  const { t } = useTranslations();            // Accès aux traductions
+  return (
+    &lt;&gt;
+      &lt;section className="hero" id="accueil"&gt;
+        &lt;div className="hero-slideshow"&gt;...  // 8 slides en arrière-plan
+        &lt;div className="hero-bg"&gt;...         // Grid, orbs, blobs, sparks
+        &lt;div className="wrap hero-inner"&gt;
+          &lt;div className="hero-copy"&gt;
+            &lt;span className="eyebrow reveal" dangerouslySetInnerHTML={{ __html: t("hero_eyebrow") }} /&gt;
+            &lt;h1 dangerouslySetInnerHTML={{ __html: t("hero_h1") }} /&gt;
+            // ...
+          &lt;/div&gt;
+          &lt;div className="hero-visual"&gt;
+            &lt;div className="tontine-ring"&gt;...  // Anneau SVG animé avec 6 nœuds logo
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section className="stats-bar"&gt;         // 4 compteurs animés
+    &lt;/&gt;
+  );
+}</pre>
+
+<h3>7.2. Exemple : Page Solutions (<code>solutions/page.tsx</code>)</h3>
+<p>Contient 6 <code>&lt;article className="sol-card"&gt;</code> dans un <code>&lt;div className="slider-track"&gt;</code>. Le hook <code>useSlider()</code> contrôle la navigation (flèches, dots, autoplay).</p>
+
+<h3>7.3. Exemple : Page Contact (<code>contact/page.tsx</code>)</h3>
+<pre>const [submitted, setSubmitted] = useState(false);
+const handleSubmit = (e: React.FormEvent&lt;HTMLFormElement&gt;) => {
+  e.preventDefault();
+  setSubmitted(true);  // Affiche le message de succès
+};</pre>
+<p>Le formulaire utilise des champs contrôlés avec <code>placeholder</code> traduit. La soumission est locale (pas d'API backend).</p>
+
+<div class="page-break"></div>
+
+<!-- ===== SECTION 8 ===== -->
+<h2 id="s8"><span class="section-num">8.</span> Système de traduction</h2>
+
+<h3>8.1. Structure (<code>lib/translations.ts</code>)</h3>
+<pre>export const TRANSLATIONS: Record&lt;string, Record&lt;string, string&gt;&gt; = {
+  fr: {
+    "nav_accueil": "Accueil",
+    "hero_h1": "Construire l'avenir de la &lt;em&gt;solidarité numérique&lt;/em&gt; en Afrique",
+    // ... ~110 clés en français
+  },
+  en: {
+    "nav_accueil": "Home",
+    "hero_h1": "Building the future of &lt;em&gt;digital solidarity&lt;/em&gt; in Africa",
+    // ... ~110 clés en anglais
+  }
+};</pre>
+
+<h3>8.2. Fonctionnement</h3>
+<table>
+  <tr><th>Étape</th><th>Description</th></tr>
+  <tr><td>1</td><td>Le Header dispatch <code>CustomEvent('faroty-lang-change', {detail: 'en'})</code></td></tr>
+  <tr><td>2</td><td>Le hook <code>useTranslations()</code> écoute cet événement et met à jour <code>lang</code></td></tr>
+  <tr><td>3</td><td>La fonction <code>t('hero_h1')</code> retourne <code>TRANSLATIONS['en']['hero_h1']</code></td></tr>
+  <tr><td>4</td><td>Le JSX utilise <code>dangerouslySetInnerHTML={{ __html: t('hero_h1') }}</code> pour le HTML riche</td></tr>
+</table>
+
+<h3>8.3. Clés de traduction majeures</h3>
+<table>
+  <tr><th>Catégorie</th><th>Clés</th><th>Nombre</th></tr>
+  <tr><td>Navigation</td><td>nav_accueil, nav_histoire, nav_solutions, nav_ecosysteme, nav_impact, nav_equipe, nav_contact</td><td>8</td></tr>
+  <tr><td>Hero (accueil)</td><td>hero_eyebrow, hero_h1, hero_lead, hero_cta1/2, hero_ring_*</td><td>8</td></tr>
+  <tr><td>Stats</td><td>stat1-4_num, stat1-4_lbl</td><td>8</td></tr>
+  <tr><td>Histoire</td><td>histoire_*, tg1-4, ti1-ti9_*</td><td>~40</td></tr>
+  <tr><td>Solutions</td><td>sol_*, sol1-sol6_*</td><td>~30</td></tr>
+  <tr><td>Écosystème</td><td>eco_*</td><td>9</td></tr>
+  <tr><td>Impact</td><td>impact_*, imp1-4_lbl</td><td>6</td></tr>
+  <tr><td>Équipe</td><td>equipe_*, eq1-3_*</td><td>~15</td></tr>
+  <tr><td>Organigramme</td><td>org_*</td><td>~18</td></tr>
+  <tr><td>Contact</td><td>contact_*, ci1-3_*, cf_*</td><td>~12</td></tr>
+  <tr><td>Footer</td><td>footer_*</td><td>8</td></tr>
+</table>
+
+<!-- ===== SECTION 9 ===== -->
+<h2 id="s9"><span class="section-num">9.</span> Feuille de styles globale</h2>
+
+<p><span class="tag tag-css">CSS</span> — <code>globals.css</code> : 822 lignes de CSS vanilla, structuré en 5 parties :</p>
+
+<table>
+  <tr><th>Partie</th><th>Lignes</th><th>Contenu</th></tr>
+  <tr><td><strong>1. Variables & Reset</strong></td><td>1-50</td><td>CSS custom properties (couleurs, espacements), reset CSS universel</td></tr>
+  <tr><td><strong>2. Composants UI</strong></td><td>51-270</td><td>Loader, Header, Nav, Menu burger, Hero (slideshow, blobs, ring), Stats bar</td></tr>
+  <tr><td><strong>3. Pages spécifiques</strong></td><td>271-690</td><td>Timeline, Slider, Écosystème diagramme, Team cards, Org chart, Contact form, Footer</td></tr>
+  <tr><td><strong>4. Thème Dark & Responsive</strong></td><td>691-822</td><td>Mode sombre, media queries mobile (768px et 480px)</td></tr>
+</table>
+
+<h3>9.1. Système de couleurs (CSS Variables)</h3>
+<pre>:root {
+  --navy:      #1A0A3E;     /* Couleur principale, headers, titres */
+  --royal:     #7C3AED;     /* Accent violet (boutons, gradients) */
+  --sky:       #8B5CF6;     /* Violet clair */
+  --cyan:      #A78BFA;     /* Lavande */
+  --white:     #FFFFFF;
+  --ink:       #0B1220;     /* Texte principal */
+  --muted:     #5A6B8C;     /* Texte secondaire */
+  --surface:   #FFFFFF;     /* Fond des pages */
+  --grad-glow: linear-gradient(135deg, var(--royal), var(--sky));
+}</pre>
+
+<h3>9.2. Système d'animations <code>.reveal</code></h3>
+<pre>.reveal { opacity: 0; transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal[data-reveal="up"] { transform: translateY(34px); }
+.reveal[data-reveal="fade"] { transform: none; }
+.reveal.visible { opacity: 1; transform: translate(0,0); }</pre>
+<p><strong>Principe :</strong> Tous les éléments à animer ont la classe <code>.reveal</code>. Ils commencent invisibles (<code>opacity:0</code>). Le hook <code>useScrollReveal</code> ajoute <code>.visible</code> via IntersectionObserver quand ils entrent dans le viewport.</p>
+
+<div class="page-break"></div>
+
+<!-- ===== SECTION 10 ===== -->
+<h2 id="s10"><span class="section-num">10.</span> Architecture CSS approfondie</h2>
+
+<h3>10.1. Thème Dark Mode</h3>
+<pre>[data-theme="dark"] body { background: #0B1220; color: #E0E6F0; }
+[data-theme="dark"] h1, h2, h3, h4 { color: #E8ECF4; }
+[data-theme="dark"] header { background: rgba(10,10,12,.92); }
+[data-theme="dark"] .team-card { background: #111C33; }</pre>
+<p><strong>62 règles</strong> dark mode couvrant tous les composants. Le thème est contrôlé par l'attribut <code>data-theme</code> sur <code>&lt;html&gt;</code>.</p>
+
+<h3>10.2. Responsive Design</h3>
+<pre>@media(max-width:768px) {
+  nav.nav-links { display: none; }          /* Menu desktop masqué */
+  .burger { display: flex; }                /* Burger visible */
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:480px) {
+  .hero-inner { flex-direction: column; }
+  .stats-grid { grid-template-columns: 1fr; }
+}</pre>
+
+<h3>10.3. Classes utilitaires importantes</h3>
+<table>
+  <tr><th>Classe</th><th>Usage</th></tr>
+  <tr><td><code>.wrap</code></td><td>Conteneur centré, max-width 1200px, padding 32px</td></tr>
+  <tr><td><code>.eyebrow</code></td><td>Étiquette au-dessus des titres (police mono, violet, uppercase)</td></tr>
+  <tr><td><code>.btn / .btn-primary / .btn-ghost</code></td><td>Boutons avec gradient, ombre, hover animé</td></tr>
+  <tr><td><code>.ripple</code></td><td>Effect d'onde au clic (animé via <code>@keyframes ripple</code>)</td></tr>
+  <tr><td><code>.section-head</code></td><td>En-tête de section (max 660px, margin auto)</td></tr>
+  <tr><td><code>.icon-btn</code></td><td>Bouton rond pour les réseaux sociaux</td></tr>
+</table>
+
+<!-- ===== SECTION 11 ===== -->
+<h2 id="s11"><span class="section-num">11.</span> Flux de données et interactions</h2>
+
+<h3>11.1. Cycle de vie d'une page</h3>
+<div style="background:#f8f5ff; border:1px solid #e5e0f0; border-radius:8px; padding:14px; font-size:9.5pt; margin:10px 0;">
+<strong>1. Rendu serveur (SSR/SSG)</strong> → Le layout + la page sont rendus en HTML statique par le serveur Next.js<br>
+<strong>2. Envoi HTML</strong> → Le navigateur reçoit le HTML complet (contenu visible avec classes .reveal à opacity:0)<br>
+<strong>3. Hydratation React</strong> → Le JavaScript React attache les event listeners aux éléments HTML<br>
+<strong>4. useEffect(exécution)</strong> → useScrollReveal crée les IntersectionObservers → .reveal.visible → contenu visible<br>
+<strong>5. Interactions</strong> → Thème, langue, scroll, clics → états React mis à jour → re-rendu<br>
+</div>
+
+<h3>11.2. Système thème</h3>
+<pre>Header.toggleTheme()
+  → setTheme('dark')
+  → localStorage.setItem('faroty-theme', 'dark')
+  → document.documentElement.setAttribute('data-theme', 'dark')
+  → CSS: [data-theme="dark"] s'applique automatiquement</pre>
+
+<h3>11.3. Système langue</h3>
+<pre>Header.toggleLang()
+  → setLang('en')
+  → localStorage.setItem('faroty-lang', 'en')
+  → CustomEvent('faroty-lang-change', {detail: 'en'})
+  → useTranslations() reçoit l'événement → setLang('en')
+  → t('hero_h1') retourne la traduction anglaise
+  → Le composant React se re-rend avec les nouveaux textes</pre>
+
+<h3>11.4. Animations au scroll</h3>
+<pre>useScrollReveal()
+  → IntersectionObserver(.reveal, threshold:0.15)
+  → Quand un élément entre dans le viewport:
+    → entry.target.classList.add('visible')
+    → CSS: .reveal.visible { opacity:1; transform:translate(0,0) }
+    → Transition de 0.8s
+    → observer.unobserve(entry.target)  // Ne s'exécute qu'une fois</pre>
+
+<div class="page-break"></div>
+
+<!-- ===== SECTION 12 ===== -->
+<h2 id="s12"><span class="section-num">12.</span> Résumé technique</h2>
+
+<h3>Statistiques du projet</h3>
+<table>
+  <tr><th>Métrique</th><th>Valeur</th></tr>
+  <tr><td>Fichiers source (app/)</td><td>22 fichiers</td></tr>
+  <tr><td>Lignes de code totales</td><td>~2 407 lignes</td></tr>
+  <tr><td>Lignes CSS</td><td>822 lignes</td></tr>
+  <tr><td>Lignes TypeScript/TSX</td><td>~1 385 lignes</td></tr>
+  <tr><td>Lignes de traductions</td><td>224 lignes (~220 clés × 2 langues)</td></tr>
+  <tr><td>Pages</td><td>8 (+ accueil)</td></tr>
+  <tr><td>Composants</td><td>5 réutilisables</td></tr>
+  <tr><td>Hooks</td><td>3 personnalisés</td></tr>
+  <tr><td>Images</td><td>30 fichiers (PNG, JPG, WEBP, JFIF)</td></tr>
+  <tr><td>Polices</td><td>3 (Space Grotesk, Inter, JetBrains Mono)</td></tr>
+  <tr><td>Build</td><td>Statique (toutes les pages pré-rendues)</td></tr>
+</table>
+
+<h3>Points forts de l'architecture</h3>
+<div class="success">
+<ul style="margin-left:16px;">
+  <li><strong>Séparation claire :</strong> Layout (serveur) + Pages (client) + Hooks (logique) + CSS (présentation)</li>
+  <li><strong>Performances :</strong> Toutes les pages sont pré-rendues en statique (pas de SSR dynamique)</li>
+  <li><strong>Multilingue léger :</strong> Pas de dépendance externe, juste un objet JS avec 2 langues</li>
+  <li><strong>Thème dark :</strong> CSS variables + data attribute, aucune dépendance</li>
+  <li><strong>Animations fluides :</strong> CSS transitions + IntersectionObserver, pas de bibliothèque d'animation</li>
+  <li><strong>Sécurité SVG :</strong> Sprite SVG pour toutes les icônes, pas d'injection dynamique</li>
+  <li><strong>Responsive :</strong> Mobile-first avec 2 breakpoints (768px, 480px)</li>
+</ul>
+</div>
+
+<h3>Dépendances externes</h3>
+<p>Aucune dépendance tierce pour l'UI. Le projet utilise uniquement :</p>
+<ul style="margin-left:16px; margin-bottom:12px;">
+  <li><strong>next</strong> — Framework</li>
+  <li><strong>react / react-dom</strong> — UI Library</li>
+  <li><strong>eslint + eslint-config-next</strong> — Linting (devDependencies)</li>
+  <li><strong>typescript</strong> — Typage (devDependencies)</li>
+</ul>
+
+<div class="note" style="margin-top:30px;">
+<strong>Comment imprimer en PDF :</strong> Ouvrez ce fichier HTML dans votre navigateur, puis faites <strong>Ctrl+P</strong> → <strong>Enregistrer au format PDF</strong>. Choisissez les marges "Minimum" pour un rendu optimal.
+</div>
+
+<p style="text-align:center; color:#888; margin-top:30px; font-size:8.5pt;">Documentation générée automatiquement — Site Vitrine Faroty © 2026</p>
+
+</body>
+</html>
